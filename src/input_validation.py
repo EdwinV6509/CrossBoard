@@ -9,7 +9,7 @@ def validate_menu_input(option_range: tuple, menu_text: str) -> int:
 
         user_choice = input()
 
-        if re.search("^\d$", user_choice):
+        if re.search(r"^\d$", user_choice):
             if int(user_choice) in range(option_range[0], option_range[1]):
                 return int(user_choice)
 
