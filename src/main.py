@@ -41,7 +41,8 @@ def main():
 
         # New Workout.
         if user_choice == MENU["new_workout"]:
-            new_workout(workout_data)
+            workout_data = new_workout(workout_data)
+            print("Workout Created Successfully.\n")
 
         # View Workouts.
         elif user_choice == MENU["view_workouts"]:
@@ -75,7 +76,7 @@ def main():
 # Handles input for workout creation using workout.py.
 
 
-def workout_input():
+def workout_input() -> workout.Workout:
     # Initialize input variables
     title = input("\nWorkout Title:\t")
     date = input("Date:\t")
@@ -103,17 +104,17 @@ def workout_input():
 # Defines function for creating a new workout.
 
 
-def new_workout(workout_data):
+def new_workout(workout_data: list) -> list:
     # Takes input for the creation data and appends it to workout_data list as a workout object.
     workout_object = workout_input()
     workout_data.append(workout_object)
-    print("Workout Created Successfully.\n")
+    return workout_data
 
 
 # Defines function for viewing a formatted list of all workouts.
 
 
-def view_all_workouts(workout_data):
+def view_all_workouts(workout_data: list):
     if not workout_data:
         print("\nNo workouts have been created.\n")
         return
@@ -125,7 +126,7 @@ def view_all_workouts(workout_data):
 # Edit workout function.
 
 
-def edit_workout(workout_data):
+def edit_workout(workout_data: list):
     workout_to_edit = search_functions.search_initialization(workout_data)
 
     if not workout_to_edit or workout_to_edit is None:
@@ -197,7 +198,7 @@ def edit_workout(workout_data):
 # Workout deletion function.
 
 
-def delete_workout(workout_data):
+def delete_workout(workout_data: list):
     workout_to_delete = search_functions.search_initialization(workout_data)
 
     if not workout_to_delete or workout_to_delete is None:

@@ -7,7 +7,7 @@ import json
 # Rebuild given workout data from JSON file to a standard class "Workout" object. Run at startup.
 
 
-def json_to_workouts(file):
+def json_to_workouts(file) -> list:
     data_loaded = []
 
     # Create workout_data if it doesn't exist.

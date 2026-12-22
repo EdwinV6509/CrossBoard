@@ -3,7 +3,7 @@ import re
 # Verify that the user has input a valid menu option choice.
 
 
-def validate_menu_input(option_range, menu_text):
+def validate_menu_input(option_range: tuple, menu_text: str) -> int:
     while True:
         print(menu_text)
 
@@ -19,12 +19,12 @@ def validate_menu_input(option_range, menu_text):
 # Verify that the user has input Y or N correctly and handle invalid input.
 
 
-def validate_yesno(prompt):
+def validate_yesno(prompt: str) -> bool:
     while True:
         value = input(f"{prompt} ('Y'/'N'):\t")
 
         if re.search("^y|n$", value, re.IGNORECASE):
-            if str(value.upper()) == "Y":
+            if str(value.lower()) == "y":
                 return True
             else:
                 return False
